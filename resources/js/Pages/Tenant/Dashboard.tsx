@@ -72,20 +72,20 @@ export default function Dashboard({
                         {
                             key: 'time',
                             label: 'Time',
-                            render: (row) => (row.appointment_time as string) ?? '—',
+                            render: (row) => (row.appointment_time as string) ?? '-',
                         },
                         {
                             key: 'patient',
                             label: 'Patient',
                             render: (row) => {
                                 const p = row.patient as AppointmentRow['patient'];
-                                return p ? `${p.first_name} ${p.last_name ?? ''}`.trim() : '—';
+                                return p ? `${p.first_name} ${p.last_name ?? ''}`.trim() : '-';
                             },
                         },
                         {
                             key: 'doctor',
                             label: 'Doctor',
-                            render: (row) => (row.doctor as { name?: string })?.name ?? '—',
+                            render: (row) => (row.doctor as { name?: string })?.name ?? '-',
                         },
                         {
                             key: 'status',

@@ -65,7 +65,7 @@ export default function Show({ invoice }: PageProps<{ invoice: Invoice }>) {
             <Head title={`Invoice ${invoice.invoice_no}`} />
             <PageHeader
                 title={`Invoice ${invoice.invoice_no}`}
-                description={`${invoice.patient?.first_name ?? ''} ${invoice.patient?.last_name ?? ''} — ${invoice.patient?.mrn ?? ''}`}
+                description={`${invoice.patient?.first_name ?? ''} ${invoice.patient?.last_name ?? ''} - ${invoice.patient?.mrn ?? ''}`}
                 actions={<Badge variant={statusVariant(invoice.status)}>{invoice.status}</Badge>}
             />
 
@@ -125,7 +125,7 @@ export default function Show({ invoice }: PageProps<{ invoice: Invoice }>) {
             {invoice.balance > 0 && (
                 <form onSubmit={submitPayment} className="card max-w-xl space-y-4 p-6">
                     <h3 className="font-display font-semibold text-ink">
-                        Record Payment — Balance ₹{invoice.balance}
+                        Record Payment - Balance ₹{invoice.balance}
                     </h3>
                     <div className="grid gap-4 sm:grid-cols-2">
                         <div>

@@ -67,7 +67,7 @@ export default function Index({
                         label: 'Patient',
                         render: (row) => {
                             const p = row.patient as InvoiceRow['patient'];
-                            return p ? `${p.first_name} ${p.last_name ?? ''}`.trim() : '—';
+                            return p ? `${p.first_name} ${p.last_name ?? ''}`.trim() : '-';
                         },
                     },
                     {

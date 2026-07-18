@@ -64,13 +64,13 @@ export default function Index({
                         label: 'Patient',
                         render: (row) => {
                             const p = row.patient as VisitRow['patient'];
-                            return p ? `${p.first_name} ${p.last_name ?? ''}`.trim() : '—';
+                            return p ? `${p.first_name} ${p.last_name ?? ''}`.trim() : '-';
                         },
                     },
                     {
                         key: 'doctor',
                         label: 'Doctor',
-                        render: (row) => (row.doctor as { name?: string })?.name ?? '—',
+                        render: (row) => (row.doctor as { name?: string })?.name ?? '-',
                     },
                     { key: 'visited_at', label: 'Visited At' },
                     {

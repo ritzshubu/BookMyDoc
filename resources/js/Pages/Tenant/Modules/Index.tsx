@@ -10,7 +10,7 @@ import { Head, router, useForm, usePage } from '@inertiajs/react';
 import { FormEvent, ReactNode, useMemo, useState } from 'react';
 
 function renderCellValue(value: unknown): string {
-    if (value === null || value === undefined) return '—';
+    if (value === null || value === undefined) return '-';
     if (typeof value === 'boolean') return value ? 'Yes' : 'No';
     if (typeof value === 'object') {
         const obj = value as Record<string, unknown>;
@@ -152,7 +152,7 @@ export default function Index({
                 label: 'Status',
                 render: (row) => (
                     <Badge variant={statusVariant(row.status as string)}>
-                        {String(row.status ?? '—')}
+                        {String(row.status ?? '-')}
                     </Badge>
                 ),
             });
@@ -171,7 +171,7 @@ export default function Index({
                         Discharge
                     </button>
                 ) : (
-                    '—'
+                    '-'
                 ),
         });
 

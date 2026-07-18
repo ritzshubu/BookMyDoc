@@ -7,7 +7,7 @@ export default function Welcome({
 }: PageProps<{ canLogin?: boolean }>) {
     return (
         <>
-            <Head title="BookMyDoc — Modern Hospital Management" />
+            <Head title="BookMyDoc - Modern Hospital Management" />
             <div className="relative min-h-screen overflow-hidden bg-gradient-to-br from-teal-50 via-white to-slate-100">
                 <div className="pointer-events-none absolute -left-32 top-0 h-96 w-96 rounded-full bg-brand/10 blur-3xl" />
                 <div className="pointer-events-none absolute bottom-0 right-0 h-[28rem] w-[28rem] rounded-full bg-accent/10 blur-3xl" />
@@ -43,7 +43,7 @@ export default function Welcome({
                             Run your clinic with clarity, care, and control
                         </h1>
                         <p className="mt-6 max-w-2xl text-lg text-muted">
-                            OPD, IPD, pharmacy, lab, billing, HR, and patient portal —
+                            OPD, IPD, pharmacy, lab, billing, HR, and patient portal -
                             unified in one calm, clinical workspace for your entire team.
                         </p>
                         <div className="mt-10 flex flex-wrap items-center justify-center gap-4">

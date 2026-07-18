@@ -46,10 +46,10 @@ export default function Show({ patient }: PageProps<{ patient: Patient }>) {
 
             <div className="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 {[
-                    { label: 'Gender', value: patient.gender ?? '—' },
-                    { label: 'Age', value: patient.age ?? '—' },
-                    { label: 'Blood Group', value: patient.blood_group ?? '—' },
-                    { label: 'Phone', value: patient.phone ?? '—' },
+                    { label: 'Gender', value: patient.gender ?? '-' },
+                    { label: 'Age', value: patient.age ?? '-' },
+                    { label: 'Blood Group', value: patient.blood_group ?? '-' },
+                    { label: 'Phone', value: patient.phone ?? '-' },
                 ].map((item) => (
                     <div key={item.label} className="card p-4">
                         <p className="text-xs font-medium uppercase text-muted">{item.label}</p>
@@ -84,7 +84,7 @@ export default function Show({ patient }: PageProps<{ patient: Patient }>) {
                         {
                             key: 'doctor',
                             label: 'Doctor',
-                            render: (row) => (row.doctor as { name?: string })?.name ?? '—',
+                            render: (row) => (row.doctor as { name?: string })?.name ?? '-',
                         },
                         {
                             key: 'status',
@@ -110,7 +110,7 @@ export default function Show({ patient }: PageProps<{ patient: Patient }>) {
                         {
                             key: 'doctor',
                             label: 'Doctor',
-                            render: (row) => (row.doctor as { name?: string })?.name ?? '—',
+                            render: (row) => (row.doctor as { name?: string })?.name ?? '-',
                         },
                         {
                             key: 'status',

@@ -59,7 +59,7 @@ export default function DataTable<T extends object>({
                                     >
                                         {col.render
                                             ? col.render(row)
-                                            : String(record[col.key] ?? '—')}
+                                            : String(record[col.key] ?? '-')}
                                     </td>
                                 ))}
                             </tr>

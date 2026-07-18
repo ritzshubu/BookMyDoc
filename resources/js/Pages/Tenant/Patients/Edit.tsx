@@ -52,7 +52,7 @@ export default function Edit({ patient }: PageProps<{ patient: Patient }>) {
         <TenantLayout>
             <Head title={`Edit ${patient.first_name}`} />
             <PageHeader
-                title={`Edit Patient — ${patient.mrn}`}
+                title={`Edit Patient - ${patient.mrn}`}
                 description="Update patient demographics and clinical notes."
             />
 

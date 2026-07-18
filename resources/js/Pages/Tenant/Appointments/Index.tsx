@@ -113,13 +113,13 @@ export default function Index({
                         label: 'Patient',
                         render: (row) => {
                             const p = row.patient as PatientOption | undefined;
-                            return p ? `${p.first_name} ${p.last_name ?? ''} (${p.mrn})` : '—';
+                            return p ? `${p.first_name} ${p.last_name ?? ''} (${p.mrn})` : '-';
                         },
                     },
                     {
                         key: 'doctor',
                         label: 'Doctor',
-                        render: (row) => (row.doctor as DoctorOption | undefined)?.name ?? '—',
+                        render: (row) => (row.doctor as DoctorOption | undefined)?.name ?? '-',
                     },
                     {
                         key: 'status',
@@ -157,7 +157,7 @@ export default function Index({
                             <option value="">Select patient</option>
                             {patients.map((p) => (
                                 <option key={p.id} value={p.id}>
-                                    {p.first_name} {p.last_name} — {p.mrn}
+                                    {p.first_name} {p.last_name} - {p.mrn}
                                 </option>
                             ))}
                         </select>

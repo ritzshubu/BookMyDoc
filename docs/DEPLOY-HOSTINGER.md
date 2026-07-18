@@ -25,7 +25,7 @@ Point the domain document root to the Laravel `public/` folder.
 
 **Option A (recommended):** set domain root to `/public_html/public` (or move contents of `public/` into `public_html` and place the rest of Laravel one level above, then update paths).
 
-**Option B — `public_html/index.php` bootstrap:** keep Laravel in `~/domains/yourdomain.com/laravel` and set `public_html` files to load from there. Typical Hostinger layout:
+**Option B - `public_html/index.php` bootstrap:** keep Laravel in `~/domains/yourdomain.com/laravel` and set `public_html` files to load from there. Typical Hostinger layout:
 
 ```
 ~/domains/yourdomain.com/
@@ -132,7 +132,7 @@ Tenant URL path: `/t/demo-hospital`
 
 ## Limits on Premium
 
-- No Node.js server — assets must be pre-built
-- Limited CPU/RAM — keep reports paginated; avoid heavy exports at peak hours
+- No Node.js server - assets must be pre-built
+- Limited CPU/RAM - keep reports paginated; avoid heavy exports at peak hours
 - Prefer single MySQL database (row-level multi-tenancy is already used)
 - Upgrade to **Business** or **VPS** when you need more resources or background workers

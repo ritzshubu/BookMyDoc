@@ -95,7 +95,7 @@ export default function Show({ visit }: PageProps<{ visit: Visit }>) {
             <Head title={`OPD ${visit.case_id}`} />
             <PageHeader
                 title={`OPD Case ${visit.case_id}`}
-                description={`${visit.patient?.first_name ?? ''} ${visit.patient?.last_name ?? ''} — ${visit.patient?.mrn ?? ''}`}
+                description={`${visit.patient?.first_name ?? ''} ${visit.patient?.last_name ?? ''} - ${visit.patient?.mrn ?? ''}`}
                 actions={
                     <Badge variant={statusVariant(visit.status)}>{visit.status}</Badge>
                 }
@@ -167,7 +167,7 @@ export default function Show({ visit }: PageProps<{ visit: Visit }>) {
                             render: (row) =>
                                 row.bp_systolic
                                     ? `${row.bp_systolic}/${row.bp_diastolic}`
-                                    : '—',
+                                    : '-',
                         },
                         { key: 'pulse', label: 'Pulse' },
                         { key: 'temperature_c', label: 'Temp' },

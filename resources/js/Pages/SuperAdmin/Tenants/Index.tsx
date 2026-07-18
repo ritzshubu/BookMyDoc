@@ -81,7 +81,7 @@ export default function Index({
                     {
                         key: 'plan',
                         label: 'Plan',
-                        render: (row) => (row.plan as { name?: string })?.name ?? '—',
+                        render: (row) => (row.plan as { name?: string })?.name ?? '-',
                     },
                     { key: 'email', label: 'Email' },
                 ]}
@@ -149,7 +149,7 @@ export default function Index({
                             <option value="">Select plan</option>
                             {plans.map((plan) => (
                                 <option key={plan.id} value={plan.id}>
-                                    {plan.name} — ₹{plan.price_monthly}/mo
+                                    {plan.name} - ₹{plan.price_monthly}/mo
                                 </option>
                             ))}
                         </select>

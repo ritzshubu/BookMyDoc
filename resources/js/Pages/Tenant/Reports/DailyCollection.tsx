@@ -58,7 +58,7 @@ export default function DailyCollection({
                 <StatCard
                     label="Top Method"
                     value={
-                        Object.entries(summary.by_method ?? {}).sort((a, b) => b[1] - a[1])[0]?.[0] ?? '—'
+                        Object.entries(summary.by_method ?? {}).sort((a, b) => b[1] - a[1])[0]?.[0] ?? '-'
                     }
                 />
             </div>
@@ -71,13 +71,13 @@ export default function DailyCollection({
                         label: 'Patient',
                         render: (row) => {
                             const p = row.patient as PaymentRow['patient'];
-                            return p ? `${p.first_name} ${p.last_name ?? ''}`.trim() : '—';
+                            return p ? `${p.first_name} ${p.last_name ?? ''}`.trim() : '-';
                         },
                     },
                     {
                         key: 'invoice',
                         label: 'Invoice',
-                        render: (row) => (row.invoice as { invoice_no?: string })?.invoice_no ?? '—',
+                        render: (row) => (row.invoice as { invoice_no?: string })?.invoice_no ?? '-',
                     },
                     {
                         key: 'amount',

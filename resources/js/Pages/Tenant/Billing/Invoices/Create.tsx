@@ -96,7 +96,7 @@ export default function Create({
                             <option value="">Select patient</option>
                             {patients.map((p) => (
                                 <option key={p.id} value={p.id}>
-                                    {p.first_name} {p.last_name} — {p.mrn}
+                                    {p.first_name} {p.last_name} - {p.mrn}
                                 </option>
                             ))}
                         </select>

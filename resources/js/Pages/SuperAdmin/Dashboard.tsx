@@ -62,7 +62,7 @@ export default function Dashboard({
                         {
                             key: 'plan',
                             label: 'Plan',
-                            render: (row) => row.plan?.name ?? '—',
+                            render: (row) => row.plan?.name ?? '-',
                         },
                     ]}
                     data={recentTenants}

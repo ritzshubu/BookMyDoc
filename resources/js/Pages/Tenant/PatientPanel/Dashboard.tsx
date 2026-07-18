@@ -64,7 +64,7 @@ export default function Dashboard({
                         {
                             key: 'doctor',
                             label: 'Doctor',
-                            render: (row) => (row.doctor as { name?: string })?.name ?? '—',
+                            render: (row) => (row.doctor as { name?: string })?.name ?? '-',
                         },
                         {
                             key: 'status',
@@ -91,7 +91,7 @@ export default function Dashboard({
                         {
                             key: 'doctor',
                             label: 'Doctor',
-                            render: (row) => (row.doctor as { name?: string })?.name ?? '—',
+                            render: (row) => (row.doctor as { name?: string })?.name ?? '-',
                         },
                         { key: 'reason', label: 'Reason' },
                         {

@@ -1,6 +1,6 @@
 # BookMyDoc
 
-Multi-tenant hospital & clinic management SaaS — appointments, OPD/IPD, billing, pharmacy, labs, and more. Built for **Hostinger Premium** (PHP + MySQL shared hosting).
+Multi-tenant hospital & clinic management SaaS - appointments, OPD/IPD, billing, pharmacy, labs, and more. Built for **Hostinger Premium** (PHP + MySQL shared hosting).
 
 ![PHP](https://img.shields.io/badge/PHP-8.2%2B-777BB4?logo=php&logoColor=white)
 ![Laravel](https://img.shields.io/badge/Laravel-13-FF2D20?logo=laravel&logoColor=white)
@@ -20,7 +20,7 @@ Multi-tenant hospital & clinic management SaaS — appointments, OPD/IPD, billin
 | **Growth** | TPA, referrals, CMS pages, live consult links, branches |
 | **Patient portal** | Own appointments & invoices |
 
-Tenant data is isolated with `tenant_id` + global scopes (single MySQL database — fits Hostinger Premium’s DB limits).
+Tenant data is isolated with `tenant_id` + global scopes (single MySQL database - fits Hostinger Premium’s DB limits).
 
 ## Tech stack
 
@@ -151,4 +151,4 @@ Command palette, deeper role dashboards, Razorpay/Stripe for SaaS subscriptions,
 
 ## License
 
-Proprietary — all rights reserved. Not affiliated with Smart Hospital / QDOCS; feature inspiration only, original codebase and UI.
+Proprietary - all rights reserved. Not affiliated with Smart Hospital / QDOCS; feature inspiration only, original codebase and UI.
