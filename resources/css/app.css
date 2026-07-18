@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --brand: #0d9488;
+    --brand-dark: #0f766e;
+    --surface: #f8fafc;
+    --ink: #1e293b;
+    --muted: #64748b;
+    --accent: #14b8a6;
+}
+
+@layer base {
+    body {
+        @apply bg-surface text-ink antialiased;
+    }
+
+    h1,
+    h2,
+    h3 {
+        @apply font-display;
+    }
+}
+
+@layer components {
+    .card {
+        @apply rounded-xl border border-slate-200/80 bg-white shadow-sm;
+    }
+
+    .btn-brand {
+        @apply inline-flex items-center justify-center rounded-lg bg-brand px-4 py-2 text-sm font-medium text-white transition hover:bg-brand-dark focus:outline-none focus:ring-2 focus:ring-brand/30;
+    }
+
+    .btn-outline {
+        @apply inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-ink transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-brand/20;
+    }
+
+    .input-field {
+        @apply w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-brand focus:ring-brand/30;
+    }
+}
