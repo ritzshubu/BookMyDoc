@@ -15,6 +15,7 @@ use Spatie\Permission\Traits\HasRoles;
 #[Fillable([
     'tenant_id', 'name', 'email', 'phone', 'password', 'is_superadmin',
     'role_key', 'patient_id', 'is_active', 'specialist', 'department', 'designation',
+    'consultation_fee', 'bio', 'is_listed',
 ])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
@@ -29,6 +30,8 @@ class User extends Authenticatable
             'password' => 'hashed',
             'is_superadmin' => 'boolean',
             'is_active' => 'boolean',
+            'is_listed' => 'boolean',
+            'consultation_fee' => 'decimal:2',
         ];
     }
 

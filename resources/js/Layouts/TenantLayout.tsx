@@ -62,6 +62,7 @@ export default function TenantLayout({ children }: PropsWithChildren) {
             items: [
                 { label: 'Patients', routeName: 'tenant.patients.index' },
                 { label: 'Appointments', routeName: 'tenant.appointments.index' },
+                { label: 'Online payments', routeName: 'tenant.booking-payments.index' },
                 { label: 'OPD', routeName: 'tenant.opd.index' },
             ],
         },

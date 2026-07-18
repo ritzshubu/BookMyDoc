@@ -23,6 +23,9 @@ class SettingsController extends Controller
         'invoice_footer',
         'opd_prefix',
         'ipd_prefix',
+        'upi_vpa',
+        'upi_name',
+        'default_consultation_fee',
     ];
 
     public function index(string $tenant): Response
@@ -54,6 +57,9 @@ class SettingsController extends Controller
             'invoice_footer' => 'nullable|string',
             'opd_prefix' => 'nullable|string|max:10',
             'ipd_prefix' => 'nullable|string|max:10',
+            'upi_vpa' => 'nullable|string|max:100',
+            'upi_name' => 'nullable|string|max:100',
+            'default_consultation_fee' => 'nullable|numeric|min:0',
         ]);
 
         $tenantModel = TenantContext::get();

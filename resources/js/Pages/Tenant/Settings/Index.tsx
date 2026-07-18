@@ -17,6 +17,9 @@ interface SettingsData {
     invoice_footer: string;
     opd_prefix: string;
     ipd_prefix: string;
+    upi_vpa: string;
+    upi_name: string;
+    default_consultation_fee: string;
 }
 
 export default function Index({
@@ -94,6 +97,25 @@ export default function Index({
                         <div className="sm:col-span-2">
                             <InputLabel value="Invoice Footer" />
                             <textarea rows={2} className="input-field mt-1" value={data.invoice_footer} onChange={(e) => setData('invoice_footer', e.target.value)} />
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 className="mb-4 font-display font-semibold text-ink">Online booking (UPI)</h3>
+                    <div className="grid gap-4 sm:grid-cols-2">
+                        <div>
+                            <InputLabel value="UPI ID (VPA)" />
+                            <input className="input-field mt-1" value={data.upi_vpa} onChange={(e) => setData('upi_vpa', e.target.value)} placeholder="clinic@upi" />
+                            <InputError message={errors.upi_vpa} className="mt-1" />
+                        </div>
+                        <div>
+                            <InputLabel value="UPI display name" />
+                            <input className="input-field mt-1" value={data.upi_name} onChange={(e) => setData('upi_name', e.target.value)} />
+                        </div>
+                        <div>
+                            <InputLabel value="Default consultation fee (₹)" />
+                            <input type="number" min="0" step="1" className="input-field mt-1" value={data.default_consultation_fee} onChange={(e) => setData('default_consultation_fee', e.target.value)} />
                         </div>
                     </div>
                 </div>

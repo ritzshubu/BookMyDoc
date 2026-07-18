@@ -13,6 +13,7 @@ class Appointment extends Model
     protected $fillable = [
         'tenant_id', 'patient_id', 'doctor_id', 'appointment_date', 'appointment_time',
         'status', 'source', 'reason', 'notes', 'created_by',
+        'booking_token', 'payment_status', 'invoice_id',
     ];
 
     protected function casts(): array
@@ -28,5 +29,10 @@ class Appointment extends Model
     public function doctor(): BelongsTo
     {
         return $this->belongsTo(User::class, 'doctor_id');
+    }
+
+    public function invoice(): BelongsTo
+    {
+        return $this->belongsTo(Invoice::class);
     }
 }

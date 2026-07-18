@@ -1,11 +1,14 @@
 <?php
 
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\Public\BookingController;
+use App\Http\Controllers\Public\MarketplaceController;
 use App\Http\Controllers\SuperAdmin\DashboardController as SuperAdminDashboard;
 use App\Http\Controllers\SuperAdmin\PlanController;
 use App\Http\Controllers\SuperAdmin\TenantController as SuperAdminTenantController;
 use App\Http\Controllers\Tenant\AppointmentController;
 use App\Http\Controllers\Tenant\BillingController;
+use App\Http\Controllers\Tenant\BookingPaymentController;
 use App\Http\Controllers\Tenant\DashboardController as TenantDashboard;
 use App\Http\Controllers\Tenant\ModuleController;
 use App\Http\Controllers\Tenant\OpdController;
@@ -19,12 +22,15 @@ use App\Http\Middleware\EnsureSuperAdmin;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
-Route::get('/', function () {
-    return Inertia::render('Welcome', [
-        'canLogin' => Route::has('login'),
-        'canRegister' => false,
-    ]);
-})->name('home');
+Route::get('/', [MarketplaceController::class, 'home'])->name('home');
+Route::get('/search', [MarketplaceController::class, 'search'])->name('public.search');
+Route::get('/cities/{city}', [MarketplaceController::class, 'city'])->name('public.city');
+Route::get('/doctors/{doctor}', [MarketplaceController::class, 'doctor'])->name('public.doctors.show');
+Route::get('/doctors/{doctor}/book', [BookingController::class, 'create'])->name('public.doctors.book');
+Route::post('/doctors/{doctor}/book', [BookingController::class, 'store'])->name('public.doctors.book.store');
+Route::get('/bookings/{token}/pay', [BookingController::class, 'pay'])->name('public.bookings.pay');
+Route::post('/bookings/{token}/pay', [BookingController::class, 'submitPayment'])->name('public.bookings.pay.store');
+Route::get('/bookings/{token}/status', [BookingController::class, 'status'])->name('public.bookings.status');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/dashboard', function () {
@@ -83,6 +89,10 @@ Route::middleware(['auth', 'verified'])
             Route::get('/appointments', [AppointmentController::class, 'index'])->name('appointments.index');
             Route::post('/appointments', [AppointmentController::class, 'store'])->name('appointments.store');
             Route::put('/appointments/{appointment}', [AppointmentController::class, 'update'])->name('appointments.update');
+
+            Route::get('/booking-payments', [BookingPaymentController::class, 'index'])->name('booking-payments.index');
+            Route::post('/booking-payments/{payment}/approve', [BookingPaymentController::class, 'approve'])->name('booking-payments.approve');
+            Route::post('/booking-payments/{payment}/reject', [BookingPaymentController::class, 'reject'])->name('booking-payments.reject');
 
             Route::get('/opd', [OpdController::class, 'index'])->name('opd.index');
             Route::get('/opd/create', [OpdController::class, 'create'])->name('opd.create');

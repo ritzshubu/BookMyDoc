@@ -13,12 +13,14 @@ class Payment extends Model
     protected $fillable = [
         'tenant_id', 'invoice_id', 'patient_id', 'receipt_no', 'amount',
         'method', 'reference', 'paid_at', 'received_by', 'notes',
+        'proof_path', 'review_status', 'reviewed_by', 'reviewed_at', 'appointment_id',
     ];
 
     protected function casts(): array
     {
         return [
             'paid_at' => 'datetime',
+            'reviewed_at' => 'datetime',
             'amount' => 'decimal:2',
         ];
     }
@@ -31,5 +33,10 @@ class Payment extends Model
     public function patient(): BelongsTo
     {
         return $this->belongsTo(Patient::class);
+    }
+
+    public function appointment(): BelongsTo
+    {
+        return $this->belongsTo(Appointment::class);
     }
 }

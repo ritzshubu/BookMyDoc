@@ -8,6 +8,7 @@ use App\Models\Patient;
 use App\Models\Plan;
 use App\Models\Subscription;
 use App\Models\Tenant;
+use App\Models\TenantSetting;
 use App\Models\User;
 use App\Models\Ward;
 use App\Models\Bed;
@@ -57,6 +58,7 @@ class DatabaseSeeder extends Seeder
             'slug' => 'demo-hospital',
             'email' => 'admin@demo-hospital.test',
             'phone' => '+91 98765 43210',
+            'address' => '12 Marine Drive, Mumbai',
             'city' => 'Mumbai',
             'country' => 'India',
             'plan_id' => $growth->id,
@@ -72,6 +74,18 @@ class DatabaseSeeder extends Seeder
             'starts_at' => now(),
             'ends_at' => now()->addYear(),
         ]);
+
+        foreach ([
+            ['upi_vpa', 'demohospital@upi'],
+            ['upi_name', 'Demo City Hospital'],
+            ['default_consultation_fee', '500'],
+        ] as [$key, $value]) {
+            TenantSetting::withoutGlobalScopes()->create([
+                'tenant_id' => $tenant->id,
+                'key' => $key,
+                'value' => $value,
+            ]);
+        }
 
         $admin = User::create([
             'tenant_id' => $tenant->id,
@@ -89,6 +103,22 @@ class DatabaseSeeder extends Seeder
             'password' => Hash::make('password'),
             'role_key' => 'doctor',
             'specialist' => 'General Medicine',
+            'consultation_fee' => 500,
+            'bio' => 'Senior physician with 12 years of experience in adult medicine and preventive care.',
+            'is_listed' => true,
+            'email_verified_at' => now(),
+        ]);
+
+        User::create([
+            'tenant_id' => $tenant->id,
+            'name' => 'Dr. Rohan Mehta',
+            'email' => 'cardio@demo-hospital.test',
+            'password' => Hash::make('password'),
+            'role_key' => 'doctor',
+            'specialist' => 'Cardiology',
+            'consultation_fee' => 800,
+            'bio' => 'Interventional cardiologist focusing on hypertension and heart failure.',
+            'is_listed' => true,
             'email_verified_at' => now(),
         ]);
 
@@ -196,7 +226,73 @@ class DatabaseSeeder extends Seeder
             'name' => 'General Medicine',
         ]);
 
-        // Silence unused starter plan warning in some IDEs
-        unset($starter);
+        // Second city clinic for marketplace demos
+        $pune = Tenant::create([
+            'name' => 'Pune Care Clinic',
+            'slug' => 'pune-care',
+            'email' => 'admin@pune-care.test',
+            'phone' => '+91 98887 76655',
+            'address' => 'FC Road, Pune',
+            'city' => 'Pune',
+            'country' => 'India',
+            'plan_id' => $starter->id,
+            'status' => 'active',
+            'timezone' => 'Asia/Kolkata',
+            'currency' => 'INR',
+        ]);
+
+        Subscription::withoutGlobalScopes()->create([
+            'tenant_id' => $pune->id,
+            'plan_id' => $starter->id,
+            'status' => 'active',
+            'starts_at' => now(),
+            'ends_at' => now()->addYear(),
+        ]);
+
+        TenantSetting::withoutGlobalScopes()->create([
+            'tenant_id' => $pune->id,
+            'key' => 'upi_vpa',
+            'value' => 'punecare@upi',
+        ]);
+        TenantSetting::withoutGlobalScopes()->create([
+            'tenant_id' => $pune->id,
+            'key' => 'upi_name',
+            'value' => 'Pune Care Clinic',
+        ]);
+        TenantSetting::withoutGlobalScopes()->create([
+            'tenant_id' => $pune->id,
+            'key' => 'default_consultation_fee',
+            'value' => '400',
+        ]);
+
+        User::create([
+            'tenant_id' => $pune->id,
+            'name' => 'Pune Admin',
+            'email' => 'admin@pune-care.test',
+            'password' => Hash::make('password'),
+            'role_key' => 'admin',
+            'email_verified_at' => now(),
+        ]);
+
+        User::create([
+            'tenant_id' => $pune->id,
+            'name' => 'Dr. Priya Deshmukh',
+            'email' => 'doctor@pune-care.test',
+            'password' => Hash::make('password'),
+            'role_key' => 'doctor',
+            'specialist' => 'Dermatology',
+            'consultation_fee' => 450,
+            'bio' => 'Dermatologist for acne, eczema, and cosmetic skin care.',
+            'is_listed' => true,
+            'email_verified_at' => now(),
+        ]);
+
+        Charge::withoutGlobalScopes()->create([
+            'tenant_id' => $pune->id,
+            'name' => 'Consultation',
+            'code' => 'CONS',
+            'category' => 'opd',
+            'amount' => 400,
+        ]);
     }
 }

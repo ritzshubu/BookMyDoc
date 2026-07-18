@@ -11,8 +11,9 @@ Multi-tenant hospital & clinic management SaaS - appointments, OPD/IPD, billing,
 
 | Area | Modules |
 |------|---------|
+| **Public marketplace** | City listing, doctor search/filters, guest booking, UPI proof upload |
 | **Platform** | Superadmin, plans, multi-tenant clinics (`/t/{slug}`) |
-| **Front desk** | Patients (MRN), appointments, staff roles |
+| **Front desk** | Patients (MRN), appointments, staff roles, online payment review |
 | **Clinical** | OPD (vitals, Rx), IPD (wards/beds), pathology & radiology |
 | **Billing** | Charges, invoices, payments (cash/card/UPI) |
 | **Pharmacy** | Medicines, stock in/out/bad stock |
@@ -54,7 +55,9 @@ npm run build
 php artisan serve
 ```
 
-Open [http://127.0.0.1:8000](http://127.0.0.1:8000).
+Open [http://127.0.0.1:8000](http://127.0.0.1:8000) for the **public marketplace** (cities & doctors).
+
+Guest booking flow: pick doctor → book (no login) → pay UPI → upload screenshot → clinic reviews under **Online payments**.
 
 For hot reload during development:
 
@@ -97,7 +100,7 @@ bookmydoc/
 | `npm run dev` | Vite dev server |
 | `npm run build` | Production assets → `public/build` |
 | `php artisan migrate --seed` | Schema + demo data |
-| `php artisan test` | Feature tests (tenant isolation) |
+| `php artisan test` | Feature tests (tenant isolation + marketplace booking) |
 
 ## Deploy on Hostinger Premium
 
